@@ -18,7 +18,7 @@ class CustomerDB(Base):
 class OrderDB(Base):
     __tablename__ = "orders"
     id: Mapped[int] = mapped_column(Integer, primary_key = True, index = True)
-    order: Mapped[str] = mapped_column(String, unique = True, nullable = False)
+    order_number: Mapped[str] = mapped_column(String, unique = True, nullable = False)
     total_cents: Mapped[int] = mapped_column(Integer, nullable = False)
     customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable = False)
 
