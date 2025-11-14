@@ -11,7 +11,7 @@ class CustomerDB(Base):
     email: Mapped[str] = mapped_column(String, unique = True, nullable = False)
     customer_since: Mapped[int] = mapped_column(Integer, index = True)
 
-    orders: MApped[list["OrderDB"]] = relationship(
+    orders: Mapped[list["OrderDB"]] = relationship(
         back_populates = "customer",cascade = "all, delete-orphan"
     )
 
@@ -20,9 +20,9 @@ class OrderDB(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key = True, index = True)
     order: Mapped[str] = mapped_column(String, unique = True, nullable = False)
     total_cents: Mapped[int] = mapped_column(Integer, nullable = False)
-    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable = false)
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable = False)
 
-customer: Mapped["CustomerDB"] = relationship(
-    back_populates = "orders"
-)
+    customer: Mapped["CustomerDB"] = relationship(
+        back_populates = "orders"
+    )
 
